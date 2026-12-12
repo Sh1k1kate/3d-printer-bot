@@ -856,7 +856,7 @@
               ${renderRatingBadge(it.row_index)}
             </div>
             <div class="flex justify-between items-start gap-2">
-              <h3 class="font-semibold leading-snug line-clamp-2 flex-1" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</h3>
+              <h3 class="font-semibold leading-snug break-words flex-1">${escapeHtml(it.name)}</h3>
               ${renderAdminButtons(it.row_index, it.name)}
             </div>
             ${it.description ? `<p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5 line-clamp-2">${escapeHtml(it.description)}</p>` : ''}
