@@ -329,30 +329,49 @@
   </div>
 
   <!-- CART MODAL -->
-  <div id="modal-cart" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-xl font-bold">🛒 Корзина</h3>
-        <button type="button" onclick="closeModal('modal-cart')" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 text-2xl leading-none">×</button>
-      </div>
-      <div id="cart-items" class="space-y-2 mb-3"></div>
-      <div id="cart-footer" class="hidden mb-3 px-1"></div>
-      <div id="cart-empty" class="text-center py-8 text-gray-500">Корзина пуста</div>
-      <div id="cart-form" class="hidden space-y-2 border-t border-gray-200 dark:border-gray-700 pt-4">
-        <input id="cart-name" type="text" placeholder="Ваше имя" class="w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600">
-        <input id="cart-contact" type="text" placeholder="Телефон или @username *" class="w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600">
-        <textarea id="cart-comment" rows="2" placeholder="Комментарий" class="w-full px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600"></textarea>
-        <div class="flex gap-2">
-          <input id="cart-promo" type="text" placeholder="Промокод" autocomplete="off" class="flex-1 px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600 uppercase">
-          <button type="button" onclick="applyPromo()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-sm">Применить</button>
+  <div id="modal-cart" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-t-2xl sm:rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center px-5 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div>
+          <h3 class="text-xl font-bold leading-tight">🛒 Корзина</h3>
+          <div id="cart-subtitle" class="text-xs text-gray-500 dark:text-gray-400"></div>
         </div>
-        <div id="promo-status" class="text-xs hidden"></div>
-        <div id="cart-error" class="hidden text-red-600 text-sm"></div>
+        <button type="button" onclick="closeModal('modal-cart')" aria-label="Закрыть" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 text-2xl leading-none">×</button>
       </div>
-      <div id="cart-actions" class="hidden flex gap-2 justify-end mt-4">
-        <button onclick="clearCart()" class="px-4 py-2 rounded-lg bg-red-100 hover:bg-red-200 dark:bg-red-900 dark:hover:bg-red-800 text-red-700 dark:text-red-200 text-sm">🗑 Очистить</button>
-        <!-- ✅ Кнопка с id и disabled-стилями для защиты от двойного клика -->
-        <button id="cart-submit-btn" onclick="submitCart()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed">📤 Отправить</button>
+      <div class="overflow-y-auto px-5 py-4 flex-1">
+        <div id="cart-items" class="space-y-3 mb-2"></div>
+        <div id="cart-empty" class="text-center py-10">
+          <div class="text-5xl mb-3">🛒</div>
+          <div class="font-semibold mb-1">Корзина пуста</div>
+          <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">Добавьте товары кнопкой «+» в каталоге</div>
+          <button type="button" onclick="closeModal('modal-cart')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">К каталогу</button>
+        </div>
+        <div id="cart-form" class="hidden space-y-3 border-t border-gray-200 dark:border-gray-700 pt-4 mt-2">
+          <div class="font-semibold">Как с вами связаться</div>
+          <input id="cart-name" type="text" autocomplete="name" placeholder="Ваше имя" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500">
+          <div>
+            <input id="cart-contact" type="text" autocomplete="tel" placeholder="Телефон или @username *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500">
+            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Мы напишем или позвоним, чтобы подтвердить заказ и срок</div>
+          </div>
+          <textarea id="cart-comment" rows="2" placeholder="Комментарий к заказу (необязательно)" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"></textarea>
+          <details id="promo-details" class="group">
+            <summary class="cursor-pointer text-sm text-emerald-700 dark:text-emerald-400 select-none py-1">У меня есть промокод</summary>
+            <div class="flex gap-2 mt-2">
+              <input id="cart-promo" type="text" placeholder="Промокод" autocomplete="off" class="flex-1 px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+              <button type="button" onclick="applyPromo()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm">Применить</button>
+            </div>
+          </details>
+          <div id="promo-status" class="text-xs hidden"></div>
+          <div id="cart-error" class="hidden text-red-600 text-sm"></div>
+        </div>
+      </div>
+      <div id="cart-sticky" class="hidden border-t border-gray-200 dark:border-gray-700 px-5 py-3 bg-white dark:bg-gray-800 rounded-b-2xl">
+        <div id="cart-footer" class="hidden mb-3"></div>
+        <div id="cart-actions" class="hidden flex gap-2 items-center">
+          <button onclick="clearCart()" title="Очистить корзину" aria-label="Очистить корзину" class="w-11 h-11 flex-shrink-0 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-900/40 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300">🗑</button>
+          <!-- ✅ Кнопка с id и disabled-стилями для защиты от двойного клика -->
+          <button id="cart-submit-btn" onclick="submitCart()" class="flex-1 h-11 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed">📤 Отправить заявку</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1153,7 +1172,7 @@
       if (!fab || !badge) return;
       const n = cartCount();
       fab.classList.toggle('hidden', n === 0);
-      if (n > 0) { badge.textContent = n; badge.classList.remove('hidden'); }
+      if (n > 0) { badge.textContent = n; badge.classList.remove('hidden'); fab.classList.remove('hidden'); }
       else { badge.classList.add('hidden'); }
     }
     function addToCart(rowIndex, qty) {
@@ -1163,6 +1182,22 @@
       if (cart[rowIndex] <= 0) delete cart[rowIndex];
       saveCart();
       updateCartFab();
+      if (qty > 0) showCartToast(rowIndex);
+    }
+    let cartToastTimer = null;
+    function showCartToast(rowIndex) {
+      const it = allItems.find(x => x.row_index === rowIndex);
+      let t = document.getElementById('cart-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'cart-toast';
+        t.className = 'no-print fixed left-1/2 -translate-x-1/2 bottom-24 z-[60] max-w-[92vw] bg-gray-900 text-white text-sm rounded-xl shadow-xl px-4 py-2.5 flex items-center gap-3';
+        document.body.appendChild(t);
+      }
+      t.innerHTML = '<span class="truncate">✅ ' + escapeHtml(it ? it.name : 'Товар') + ' — в корзине: ' + cart[rowIndex] + ' шт</span><button type="button" class="font-semibold text-emerald-300 whitespace-nowrap" onclick="document.getElementById(\'cart-toast\').classList.add(\'hidden\');openCart()">Открыть</button>';
+      t.classList.remove('hidden');
+      clearTimeout(cartToastTimer);
+      cartToastTimer = setTimeout(() => t.classList.add('hidden'), 3500);
     }
     function addCurrentToCart() {
       if (!currentModalItem) return;
@@ -1189,12 +1224,19 @@
     }
 
     function openCart() {
+      const ct = document.getElementById('cart-toast'); if (ct) ct.classList.add('hidden');
       console.log('[cart] openCart called, items:', Object.keys(cart).length);
       try {
         renderCartItems();
       } catch (e) {
         console.error('[cart] renderCartItems failed:', e);
       }
+      try {
+        const n = document.getElementById('cart-name'), c = document.getElementById('cart-contact');
+        if (n && !n.value) n.value = lsGet('cartName') || '';
+        if (c && !c.value) c.value = lsGet('cartContact') || '';
+        if (appliedPromo) { const d = document.getElementById('promo-details'); if (d) d.open = true; }
+      } catch (e) {}
       openModal('modal-cart');
     }
 
@@ -1204,6 +1246,8 @@
       const form = document.getElementById('cart-form');
       const footer = document.getElementById('cart-footer');
       const actions = document.getElementById('cart-actions');
+      const sticky = document.getElementById('cart-sticky');
+      const subtitle = document.getElementById('cart-subtitle');
       if (!container || !empty || !form) {
         console.error('[cart] required DOM missing:', { container: !!container, empty: !!empty, form: !!form });
         return;
@@ -1215,9 +1259,13 @@
         form.classList.add('hidden');
         if (footer) { footer.classList.add('hidden'); footer.innerHTML = ''; }
         if (actions) actions.classList.add('hidden');
+        if (sticky) sticky.classList.add('hidden');
+        if (subtitle) subtitle.textContent = '';
         return;
       }
       empty.classList.add('hidden');
+      if (sticky) sticky.classList.remove('hidden');
+      if (subtitle) subtitle.textContent = rows.length + ' ' + (rows.length % 10 === 1 && rows.length !== 11 ? 'позиция' : ([2,3,4].includes(rows.length % 10) && ![12,13,14].includes(rows.length) ? 'позиции' : 'позиций')) + ' · ' + cartCount() + ' шт';
       form.classList.remove('hidden');
       if (footer) footer.classList.remove('hidden');
       if (actions) actions.classList.remove('hidden');
@@ -1238,31 +1286,42 @@
         }
         let hint = '';
         if (unit.isWholesale) {
-          hint = `<div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">🎁 Опт (от ${escapeHtml(unit.wholesaleFrom)} шт)</div>`;
+          hint = `<div class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">🎁 Оптовая цена (от ${escapeHtml(unit.wholesaleFrom)} шт)</div>`;
         } else if (unit.wholesaleFrom && it.wholesale) {
           const need = unit.wholesaleFrom - qty;
           if (need > 0 && need <= 50) {
-            hint = `<div class="text-xs text-gray-500 dark:text-gray-400 mt-1">+${need} шт → опт ${formatPrice(it.wholesale)}</div>`;
+            hint = `<div class="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 rounded-md px-2 py-1 mt-1.5 inline-block">Ещё ${need} шт — и цена ${formatPrice(it.wholesale)} за штуку</div>`;
           }
         }
-        const priceHtml = unit.price !== null
-          ? `<span class="${unit.isWholesale ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}">${formatPrice(unit.price)}</span> × ${qty}${unit.price ? ' = <b>' + formatPrice(lineTotal) + '</b>' : ''}`
+        const unitHtml = unit.price !== null
+          ? `<span class="${unit.isWholesale ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}">${formatPrice(unit.price)}</span> за шт`
           : 'Цена по запросу';
+        const totalHtml = unit.price ? `<div class="font-bold whitespace-nowrap">${formatPrice(lineTotal)}</div>` : '';
+        const thumb = it.photo
+          ? `<img src="${escapeHtml(it.photo)}" alt="" class="w-full h-full object-contain" onerror="this.replaceWith(document.createTextNode('📦'))">`
+          : '📦';
+        const rid = Number(row);
         return `
-          <div class="bg-gray-50 dark:bg-gray-700 p-2 rounded-lg">
-            <div class="flex items-center justify-between gap-2">
+          <div class="bg-gray-50 dark:bg-gray-700/60 p-3 rounded-xl">
+            <div class="flex gap-3">
+              <div class="w-14 h-14 flex-shrink-0 rounded-lg bg-white dark:bg-gray-900 flex items-center justify-center text-xl overflow-hidden">${thumb}</div>
               <div class="flex-1 min-w-0">
-                <div class="font-medium text-sm truncate">${escapeHtml(it.name)}</div>
-                <div class="text-xs text-gray-600 dark:text-gray-300">${priceHtml}</div>
-              </div>
-              <div class="flex items-center gap-1 flex-shrink-0">
-                <button data-cart-row="${Number(row)}" data-cart-act="dec" class="w-7 h-7 bg-gray-300 dark:bg-gray-600 rounded">−</button>
-                <span class="text-sm font-semibold w-6 text-center">${qty}</span>
-                <button data-cart-row="${Number(row)}" data-cart-act="inc" class="w-7 h-7 bg-gray-300 dark:bg-gray-600 rounded">+</button>
-                <button data-cart-row="${Number(row)}" data-cart-act="del" class="w-7 h-7 bg-red-500 text-white rounded ml-1">×</button>
+                <div class="flex justify-between items-start gap-2">
+                  <div class="font-medium text-sm leading-snug break-words">${escapeHtml(it.name)}</div>
+                  <button data-cart-row="${rid}" data-cart-act="del" title="Убрать" aria-label="Убрать из корзины" class="w-7 h-7 -mt-1 -mr-1 flex-shrink-0 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/40 text-lg leading-none">×</button>
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">${unitHtml}</div>
+                ${hint}
               </div>
             </div>
-            ${hint}
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-full">
+                <button data-cart-row="${rid}" data-cart-act="dec" aria-label="Меньше" class="w-9 h-9 text-lg rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">−</button>
+                <span class="text-sm font-semibold w-8 text-center">${qty}</span>
+                <button data-cart-row="${rid}" data-cart-act="inc" aria-label="Больше" class="w-9 h-9 text-lg rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">+</button>
+              </div>
+              ${totalHtml}
+            </div>
           </div>`;
       }).join('');
       container.querySelectorAll('[data-cart-act]').forEach(btn => {
@@ -1283,7 +1342,7 @@
         const parts = [];
         if (totalSavings > 0) {
           parts.push(`<div class="flex justify-between text-xs text-emerald-600 dark:text-emerald-400 mb-1">
-            <span>Экономия на опте:</span>
+            <span>Вы экономите на опте:</span>
             <span class="font-semibold">−${formatPrice(totalSavings)}</span>
           </div>`);
         }
@@ -1293,11 +1352,14 @@
             <span class="font-semibold">−${formatPrice(discount)}</span>
           </div>`);
         }
-        parts.push(`<div class="flex justify-between text-base font-bold pt-1 border-t border-gray-200 dark:border-gray-600">
-          <span>Итого:</span>
-          <span class="text-emerald-600 dark:text-emerald-400">${formatPrice(finalTotal)}</span>
+        parts.push(`<div class="flex justify-between items-baseline text-lg font-bold">
+          <span>Итого</span>
+          <span>${formatPrice(finalTotal)}</span>
         </div>`);
         footer.innerHTML = parts.join('');
+        footer.classList.remove('hidden');
+        const sb = document.getElementById('cart-submit-btn');
+        if (sb && !sb.disabled) sb.textContent = '📤 Отправить заявку';
       }
     }
 
@@ -1321,7 +1383,15 @@
       err.classList.add('hidden');
 
       const contact = document.getElementById('cart-contact').value.trim();
-      if (!contact) { err.textContent = 'Укажите контакт'; err.classList.remove('hidden'); return; }
+      if (!contact) {
+        err.textContent = 'Укажите телефон или @username, чтобы мы могли с вами связаться';
+        err.classList.remove('hidden');
+        const ci = document.getElementById('cart-contact'); if (ci) { ci.focus(); ci.classList.add('border-red-500'); }
+        return;
+      }
+      document.getElementById('cart-contact').classList.remove('border-red-500');
+      lsSet('cartName', document.getElementById('cart-name').value.trim());
+      lsSet('cartContact', contact);
       const items = Object.entries(cart).filter(([row, qty]) => allItems.some(x => x.row_index === Number(row)) && Number.isInteger(qty) && qty > 0).map(([row, qty]) => {
         const it = allItems.find(x => x.row_index === Number(row));
         const unit = getUnitPrice(it, qty);
@@ -1371,8 +1441,6 @@
         appliedPromo = null;
         saveCart();
         updateCartFab();
-        document.getElementById('cart-name').value = '';
-        document.getElementById('cart-contact').value = '';
         document.getElementById('cart-comment').value = '';
         document.getElementById('cart-promo').value = '';
         document.getElementById('promo-status').classList.add('hidden');
