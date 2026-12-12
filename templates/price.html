@@ -16,7 +16,8 @@
     .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(0,0,0,.15); }
     .photo-zoom:hover img { transform: scale(1.12); }
     .photo-zoom img { transition: transform .35s ease; }
-    .cat-pill.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .cat-pill.active { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+    #category-pills::-webkit-scrollbar { display: none; }
     .fade-in { animation: fadeIn .25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none;} }
     .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -95,12 +96,14 @@
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 antialiased">
 
-  <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-30">
+  <header class="bg-white/90 dark:bg-gray-800/90 backdrop-blur border-b border-gray-200 dark:border-gray-700 sticky top-0 z-30">
     <div class="container mx-auto px-4 py-3 flex items-center justify-between max-w-7xl">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <span class="text-2xl">💰</span>
-        <h1 class="text-xl font-bold">Прайс-лист</h1>
-        <span class="text-xs bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full">Kobra Print</span>
+        <div class="leading-tight">
+          <h1 class="text-lg font-bold">Прайс-лист</h1>
+          <div class="text-xs text-gray-500 dark:text-gray-400">Kobra Print</div>
+        </div>
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-print-top" onclick="printPage()" title="Печать/PDF" class="no-print bg-gray-200 dark:bg-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition text-sm">🖨</button>
@@ -112,28 +115,28 @@
     </div>
   </header>
 
-  <section class="bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 text-white">
-    <div class="container mx-auto px-4 py-12 max-w-7xl">
-      <h2 class="text-3xl md:text-4xl font-bold mb-3">Каталог товаров для 3D-печати</h2>
-      <p class="text-white/90 max-w-2xl mb-6">Актуальные розничные и оптовые цены.</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
-        <div class="bg-white/15 backdrop-blur rounded-xl p-4">
-          <div class="text-2xl font-bold" id="stat-total">—</div>
-          <div class="text-xs uppercase tracking-wide text-white/80">Товаров</div>
+  <section class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+    <div class="container mx-auto px-4 pt-6 pb-5 max-w-7xl">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Каталог товаров для 3D-печати</h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-1">Актуальные розничные и оптовые цены.</p>
+      <dl class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-px bg-gray-200 dark:bg-gray-700 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 max-w-2xl">
+        <div class="bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+          <dd class="text-lg font-bold leading-tight" id="stat-total">—</dd>
+          <dt class="text-xs text-gray-500 dark:text-gray-400">Товаров</dt>
         </div>
-        <div class="bg-white/15 backdrop-blur rounded-xl p-4">
-          <div class="text-2xl font-bold" id="stat-categories">—</div>
-          <div class="text-xs uppercase tracking-wide text-white/80">Категорий</div>
+        <div class="bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+          <dd class="text-lg font-bold leading-tight" id="stat-categories">—</dd>
+          <dt class="text-xs text-gray-500 dark:text-gray-400">Категорий</dt>
         </div>
-        <div class="bg-white/15 backdrop-blur rounded-xl p-4">
-          <div class="text-2xl font-bold" id="stat-min">—</div>
-          <div class="text-xs uppercase tracking-wide text-white/80">Мин. цена</div>
+        <div class="bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+          <dd class="text-lg font-bold leading-tight" id="stat-min">—</dd>
+          <dt class="text-xs text-gray-500 dark:text-gray-400">Цена от</dt>
         </div>
-        <div class="bg-white/15 backdrop-blur rounded-xl p-4">
-          <div class="text-2xl font-bold" id="stat-max">—</div>
-          <div class="text-xs uppercase tracking-wide text-white/80">Макс. цена</div>
+        <div class="bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+          <dd class="text-lg font-bold leading-tight" id="stat-max">—</dd>
+          <dt class="text-xs text-gray-500 dark:text-gray-400">Цена до</dt>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -149,20 +152,21 @@
   </section>
 
   <section id="filters-section" class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-    <div class="container mx-auto px-4 py-4 max-w-7xl">
+    <div class="container mx-auto px-4 py-3 max-w-7xl">
       <div class="flex flex-wrap items-center gap-3">
         <div class="relative flex-1 min-w-[200px]">
-          <input type="text" id="search-input" placeholder="🔍 Поиск по названию или описанию" autocomplete="off" class="w-full px-4 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600">
+          <input type="text" id="search-input" placeholder="Поиск по каталогу" autocomplete="off" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
           <div id="typeahead" class="hidden absolute z-20 top-full mt-1 left-0 right-0 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden"></div>
         </div>
-        <button onclick="toggleFilters()" class="md:hidden bg-gray-200 dark:bg-gray-700 px-4 py-2 rounded-lg text-sm">
+        <button onclick="toggleFilters()" class="md:hidden bg-gray-100 dark:bg-gray-700 px-4 py-2.5 rounded-xl text-sm">
           <span id="filters-toggle-text">Фильтры ▼</span>
         </button>
         <div id="filters-extra" class="hidden md:flex w-full md:w-auto flex-wrap items-center gap-3">
-          <select id="category-select" class="px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600">
+          <select id="category-select" class="px-3 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50">
             <option value="">Все категории</option>
           </select>
-          <select id="sort-select" class="px-3 py-2 border rounded-lg bg-white dark:bg-gray-700 dark:border-gray-600">
+          <select id="sort-select" class="px-3 py-2.5 border border-gray-300 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50">
             <option value="default">Без сортировки</option>
             <option value="name-asc">Имя A → Я</option>
             <option value="name-desc">Имя Я → A</option>
@@ -175,12 +179,12 @@
           </div>
         </div>
       </div>
-      <div id="category-pills" class="flex flex-wrap gap-2 mt-3"></div>
+      <div id="category-pills" class="flex gap-2 mt-3 overflow-x-auto md:flex-wrap md:overflow-visible pb-1 -mx-4 px-4 md:mx-0 md:px-0" style="scrollbar-width:none"></div>
     </div>
   </section>
 
-  <section class="container mx-auto px-4 py-6 max-w-7xl">
-    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+  <section class="container mx-auto px-4 pt-6 pb-28 max-w-7xl">
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     <div id="empty-state" class="hidden text-center py-20 text-gray-400 dark:text-gray-500">
       <p class="text-5xl mb-3">📦</p>
       <p class="text-xl">Ничего не найдено</p>
@@ -682,7 +686,7 @@
 
     function renderSkeleton() {
       const grid = document.getElementById('products-grid');
-      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
       let html = '';
       for (let i = 0; i < 8; i++) {
         html += `<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
@@ -737,10 +741,10 @@
 
     function renderPills() {
       const container = document.getElementById('category-pills');
-      const pills = [`<button class="cat-pill ${categoryFilter === '' ? 'active' : ''} px-3 py-1 text-sm rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400" data-cat="">Все (${allItems.length})</button>`];
+      const pills = [`<button class="cat-pill ${categoryFilter === '' ? 'active' : ''} px-3.5 py-1.5 text-sm whitespace-nowrap flex-shrink-0 rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400 transition-colors" data-cat="">Все (${allItems.length})</button>`];
       categories.forEach(c => {
         const count = allItems.filter(it => it.category === c).length;
-        pills.push(`<button class="cat-pill ${categoryFilter === c ? 'active' : ''} px-3 py-1 text-sm rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`);
+        pills.push(`<button class="cat-pill ${categoryFilter === c ? 'active' : ''} px-3.5 py-1.5 text-sm whitespace-nowrap flex-shrink-0 rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400 transition-colors" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`);
       });
       container.innerHTML = pills.join('');
       container.querySelectorAll('.cat-pill').forEach(btn => {
@@ -777,7 +781,7 @@
       if (!items.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
       if (viewMode === 'grid') {
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
         grid.innerHTML = items.map((it, i) => renderCard(it, i)).join('');
       } else {
         grid.className = 'flex flex-col gap-3';
@@ -832,32 +836,31 @@
     }
 
     function renderCard(it, idx) {
+      const addBtn = `<button data-action="add-cart" data-row="${it.row_index}" title="В корзину" aria-label="В корзину" class="no-print flex-shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-full shadow-sm text-xl leading-none">+</button>`;
       const photo = it.photo
-        ? `<div class="photo-zoom overflow-hidden rounded-t-xl bg-gray-100 dark:bg-gray-900 h-48 flex items-center justify-center relative">
-             <img src="${escapeHtml(it.photo)}" alt="${escapeHtml(it.name)}" class="max-h-full max-w-full object-contain" onerror="this.parentElement.innerHTML='<span class=&quot;text-gray-400 text-3xl&quot;>📦</span>'">
+        ? `<div class="photo-zoom overflow-hidden rounded-t-2xl bg-gray-100 dark:bg-gray-900 aspect-[4/3] flex items-center justify-center relative">
+             <img src="${escapeHtml(it.photo)}" alt="${escapeHtml(it.name)}" loading="lazy" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=&quot;text-gray-400 text-3xl&quot;>📦</span>'">
              ${renderSelCheckbox(it.row_index)}
-             <button data-action="add-cart" data-row="${it.row_index}" class="no-print absolute bottom-2 right-2 bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-full shadow-lg text-xl">+</button>
            </div>`
-        : `<div class="rounded-t-xl bg-gray-100 dark:bg-gray-900 h-48 flex items-center justify-center text-4xl text-gray-300 dark:text-gray-600 relative">
+        : `<div class="rounded-t-2xl bg-gray-100 dark:bg-gray-900 aspect-[4/3] flex items-center justify-center text-4xl text-gray-300 dark:text-gray-600 relative">
              📦
              ${renderSelCheckbox(it.row_index)}
-             <button data-action="add-cart" data-row="${it.row_index}" class="no-print absolute bottom-2 right-2 bg-emerald-600 hover:bg-emerald-700 text-white w-10 h-10 rounded-full shadow-lg text-xl">+</button>
            </div>`;
-      const priceHtml = it.retail ? `<div class="text-lg font-bold text-blue-600 dark:text-blue-400">${formatPrice(it.retail)}</div>` : '<div class="text-sm text-gray-400">Цена по запросу</div>';
-      const wholesaleHtml = it.wholesale ? `<div class="text-xs text-gray-500 dark:text-gray-400">Опт: ${formatPrice(it.wholesale)}${it.wholesale_from ? ' от ' + escapeHtml(it.wholesale_from) + ' шт' : ''}</div>` : '';
-      return `<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm card-hover transition cursor-pointer fade-in relative" data-open="${idx}">
+      const priceHtml = it.retail ? `<div class="text-xl font-bold leading-tight text-gray-900 dark:text-white">${formatPrice(it.retail)}</div>` : '<div class="text-sm text-gray-400">Цена по запросу</div>';
+      const wholesaleHtml = it.wholesale ? `<div class="mt-1 inline-block text-xs text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-md px-1.5 py-0.5">Опт ${formatPrice(it.wholesale)}${it.wholesale_from ? ' · от ' + escapeHtml(it.wholesale_from) + ' шт' : ''}</div>` : '';
+      return `<div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm card-hover transition cursor-pointer fade-in relative flex flex-col h-full" data-open="${idx}">
           ${photo}
-          <div class="p-4">
-            <div class="flex justify-between items-start gap-2 mb-1">
-              <h3 class="font-semibold break-words flex-1">${escapeHtml(it.name)}</h3>
-              ${renderAdminButtons(it.row_index, it.name)}
-            </div>
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-xs text-gray-500 dark:text-gray-400">${escapeHtml(it.category || 'Без категории')}</span>
+          <div class="p-4 flex flex-col flex-1">
+            <div class="flex items-center gap-2 mb-1.5 text-xs text-gray-500 dark:text-gray-400">
+              <span class="truncate">${escapeHtml(it.category || 'Без категории')}</span>
               ${renderRatingBadge(it.row_index)}
             </div>
-            ${it.description ? `<p class="text-sm text-gray-600 dark:text-gray-300 mb-3 line-clamp-2">${escapeHtml(it.description)}</p>` : ''}
-            <div class="flex justify-between items-end"><div>${priceHtml}${wholesaleHtml}</div></div>
+            <div class="flex justify-between items-start gap-2">
+              <h3 class="font-semibold leading-snug break-words flex-1">${escapeHtml(it.name)}</h3>
+              ${renderAdminButtons(it.row_index, it.name)}
+            </div>
+            ${it.description ? `<p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5 line-clamp-2">${escapeHtml(it.description)}</p>` : ''}
+            <div class="flex justify-between items-end gap-2 mt-auto pt-4"><div>${priceHtml}${wholesaleHtml}</div>${addBtn}</div>
           </div>
         </div>`;
     }
@@ -880,7 +883,7 @@
             ${it.description ? `<p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 mt-1">${escapeHtml(it.description)}</p>` : ''}
           </div>
           <div class="text-right flex-shrink-0 flex flex-col items-end gap-1">
-            <div class="font-bold text-blue-600 dark:text-blue-400">${it.retail ? formatPrice(it.retail) : '—'}</div>
+            <div class="font-bold text-lg text-gray-900 dark:text-white">${it.retail ? formatPrice(it.retail) : '—'}</div>
             <button data-action="add-cart" data-row="${it.row_index}" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white w-8 h-8 rounded-full shadow text-lg">+</button>
           </div>
         </div>`;
