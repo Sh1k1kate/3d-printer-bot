@@ -33,6 +33,106 @@
     @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
     .sel-checkbox { width: 20px; height: 20px; cursor: pointer; }
 
+    /* ============ CATEGORY PILLS (REDESIGN) ============ */
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      border-radius: 9999px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .cat-pill:hover {
+      transform: translateY(-1px);
+      border-color: #93c5fd;
+      box-shadow: 0 4px 10px -2px rgba(37,99,235,.25);
+    }
+    .cat-pill .cat-pill-icon { font-size: 1rem; line-height: 1; }
+    .cat-pill .cat-pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      padding: 0 .35rem;
+      border-radius: 9999px;
+      background: #f3f4f6;
+      color: #6b7280;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: background .15s ease, color .15s ease;
+    }
+    .cat-pill.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+      font-weight: 600;
+      box-shadow: 0 6px 16px -4px rgba(37,99,235,.5);
+    }
+    .cat-pill.active .cat-pill-count {
+      background: rgba(255,255,255,.22);
+      color: #fff;
+    }
+    .dark .cat-pill {
+      background: #1f2937;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    .dark .cat-pill .cat-pill-count {
+      background: #374151;
+      color: #9ca3af;
+    }
+    .dark .cat-pill:hover { border-color: #60a5fa; }
+    .dark .cat-pill.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    /* Category header bar above grid */
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .cat-header-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .cat-header-title .cat-header-icon { font-size: 1.25rem; }
+    .cat-header-clear {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid #d1d5db;
+      background: transparent;
+      color: #6b7280;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .cat-header-clear:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .dark .cat-header-clear { border-color: #374151; color: #9ca3af; }
+    .dark .cat-header-clear:hover { background: rgba(127,29,29,.4); border-color: #7f1d1d; color: #fca5a5; }
+
     /* ============ ADMIN FAB ============ */
     .af-wrap { display: none !important; }
     .af-wrap:not(.hidden) { display: flex !important; }
@@ -179,11 +279,21 @@
           </div>
         </div>
       </div>
+      <!-- Category pills row -->
       <div id="category-pills" class="flex gap-2 mt-3 overflow-x-auto md:flex-wrap md:overflow-visible pb-1 -mx-4 px-4 md:mx-0 md:px-0" style="scrollbar-width:none"></div>
     </div>
   </section>
 
   <section class="container mx-auto px-4 pt-6 pb-28 max-w-7xl">
+    <!-- Category header bar -->
+    <div id="category-header" class="cat-header">
+      <div class="cat-header-title">
+        <span class="cat-header-icon">📂</span>
+        <span id="category-header-name">Все категории</span>
+        <span id="category-header-count" class="text-xs font-normal text-gray-500 dark:text-gray-400"></span>
+      </div>
+      <button id="category-header-clear" class="cat-header-clear no-print hidden" onclick="clearCategoryFilter()">✕ Сбросить фильтр</button>
+    </div>
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     <div id="empty-state" class="hidden text-center py-20 text-gray-400 dark:text-gray-500">
       <p class="text-5xl mb-3">📦</p>
@@ -726,6 +836,7 @@
       renderStats();
       renderCategories();
       renderPills();
+      renderCategoryHeader();
       renderProducts();
       renderBulkPanel();
       updateCartFab();
@@ -758,12 +869,26 @@
       });
     }
 
+    // ⬇️ Redesigned category pills
     function renderPills() {
       const container = document.getElementById('category-pills');
-      const pills = [`<button class="cat-pill ${categoryFilter === '' ? 'active' : ''} px-3.5 py-1.5 text-sm whitespace-nowrap flex-shrink-0 rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400 transition-colors" data-cat="">Все (${allItems.length})</button>`];
+      const pills = [];
+      // "All" pill
+      pills.push(`<button class="cat-pill ${categoryFilter === '' ? 'active' : ''}" data-cat="">
+        <span class="cat-pill-icon">📚</span>
+        <span>Все</span>
+        <span class="cat-pill-count">${allItems.length}</span>
+      </button>`);
+      // Category pills
       categories.forEach(c => {
         const count = allItems.filter(it => it.category === c).length;
-        pills.push(`<button class="cat-pill ${categoryFilter === c ? 'active' : ''} px-3.5 py-1.5 text-sm whitespace-nowrap flex-shrink-0 rounded-full border border-gray-300 dark:border-gray-600 hover:border-blue-400 transition-colors" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`);
+        // Use a generic folder icon for now; you can map specific icons per category here
+        const icon = '📂';
+        pills.push(`<button class="cat-pill ${categoryFilter === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">
+          <span class="cat-pill-icon">${icon}</span>
+          <span>${escapeHtml(c)}</span>
+          <span class="cat-pill-count">${count}</span>
+        </button>`);
       });
       container.innerHTML = pills.join('');
       container.querySelectorAll('.cat-pill').forEach(btn => {
@@ -771,9 +896,34 @@
           categoryFilter = btn.dataset.cat;
           document.getElementById('category-select').value = categoryFilter;
           renderPills();
+          renderCategoryHeader();
           renderProducts();
         });
       });
+    }
+
+    // ⬇️ Category header bar
+    function renderCategoryHeader() {
+      const nameEl = document.getElementById('category-header-name');
+      const countEl = document.getElementById('category-header-count');
+      const clearBtn = document.getElementById('category-header-clear');
+      if (categoryFilter) {
+        const count = allItems.filter(it => it.category === categoryFilter).length;
+        nameEl.textContent = categoryFilter;
+        countEl.textContent = `· ${count} товар${count % 10 === 1 && count !== 11 ? '' : ([2,3,4].includes(count % 10) && ![12,13,14].includes(count) ? 'а' : 'ов')}`;
+        clearBtn.classList.remove('hidden');
+      } else {
+        nameEl.textContent = 'Все категории';
+        countEl.textContent = `· ${allItems.length} товаров`;
+        clearBtn.classList.add('hidden');
+      }
+    }
+    function clearCategoryFilter() {
+      categoryFilter = '';
+      document.getElementById('category-select').value = '';
+      renderPills();
+      renderCategoryHeader();
+      renderProducts();
     }
 
     function getFilteredSorted() {
@@ -1908,7 +2058,7 @@
     document.getElementById('search-input').addEventListener('focus', function() {
       if (searchQuery.trim()) renderTypeahead();
     });
-    document.getElementById('category-select').addEventListener('change', function() { categoryFilter = this.value; renderPills(); renderProducts(); });
+    document.getElementById('category-select').addEventListener('change', function() { categoryFilter = this.value; renderPills(); renderCategoryHeader(); renderProducts(); });
     document.getElementById('sort-select').addEventListener('change', function() { sortMode = this.value; renderProducts(); });
     function setView(mode) {
       viewMode = mode;
